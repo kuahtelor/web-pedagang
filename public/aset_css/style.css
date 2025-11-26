@@ -1,0 +1,423 @@
+/* ==== GLOBAL STYLE ==== */
+body {
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #e3f2fd, #f5f9ff);
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+/* layout variables */
+:root {
+  --sidebar-width: 240px;
+  --sidebar-gap: 20px; /* jarak antara sidebar dan konten */
+  --header-height: 64px;
+  --footer-height: 48px;
+}
+
+/* ==== HEADER / NAVBAR ==== */
+header {
+  /* ubah ke gradasi biru */
+  background: linear-gradient(90deg, #0d6efd 0%, #0056d6 50%, #003f9a 100%);
+  color: white;
+  box-shadow: 0 6px 18px rgba(9, 66, 139, 0.12);
+  border-bottom-left-radius: 15px;
+  border-bottom-right-radius: 15px;
+
+  position: fixed;
+  top: 0;
+  left: calc(var(--sidebar-width));
+  right: 0;
+  height: var(--header-height);
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+}
+
+/* header-inner: hapus margin-left karena header sudah diposisikan */
+.header-inner {
+  width: 90%;
+  max-width: 1100px;
+  margin-left: 0;
+  margin-right: 0;
+  padding: 0;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  gap: 12px;
+}
+
+.logo {
+  font-size: 1.2em;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 0.6px;
+}
+
+/* header nav buttons (hanya untuk nav di header, bila ada) */
+.header-inner nav a {
+  /* beri nuansa biru lembut pada hover dan border */
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  margin: 0 8px;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.02);
+  border-radius: 10px;
+  transition: background 0.18s ease, transform 0.12s ease, box-shadow 0.12s ease;
+  box-sizing: border-box;
+}
+
+.header-inner nav a:hover {
+  color: #073b8a;
+  background: rgba(235,244,255,0.95);
+  box-shadow: 0 8px 22px rgba(2,48,120,0.06);
+  transform: translateY(-2px);
+}
+
+/* ===== MAIN & CONTAINER: jangan center semua ===== */
+main.main-content {
+  padding: calc(var(--header-height) + 10px) 20px calc(var(--footer-height) + 24px) 20px; /* top & bottom clear */
+  transition: margin-left 0.28s ease, width 0.28s ease;
+  margin-left: calc(var(--sidebar-width) + var(--sidebar-gap)); /* geser konten agar tidak tertutup sidebar */
+}
+
+/* ubah container agar tidak center (left-aligned dalam area main) */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 24px 0; /* top/bottom spacing, tidak auto center */
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+}
+
+.container:hover {
+  transform: translateY(-3px);
+}
+
+/* ==== BUTTON ==== */
+a.button, button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  background: linear-gradient(90deg, #0d6efd, #0056d6);
+  color: white;
+  text-decoration: none;
+  transition: all 0.22s ease;
+  font-weight: 600;
+  box-sizing: border-box;
+}
+
+a.button:hover, button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+}
+
+/* ==== TABLE ==== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* ==== SIDEBAR ==== */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  width: var(--sidebar-width);
+  padding: calc(var(--header-height) + 12px) 16px 20px 16px; /* space for header */
+  background: linear-gradient(180deg, #0d6efd 0%, #0056d6 60%);
+  box-shadow: 2px 0 18px rgba(2,48,120,0.08);
+  z-index: 1000;
+  transition: transform 0.28s ease, opacity 0.28s ease;
+  transform: translateX(0);
+}
+
+.sidebar.hidden {
+  transform: translateX(-110%);
+  opacity: 0;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* SIDEBAR: spesifik untuk link di sidebar supaya kotak terlihat penuh */
+.sidebar nav a {
+  display: block;
+  width: calc(100% - 2px);
+  margin: 0;
+  padding: 12px 14px;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 10px;
+  font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.04);
+  transition: background 0.18s ease, transform 0.12s ease, box-shadow 0.12s ease;
+  box-sizing: border-box;
+}
+
+.sidebar nav a:hover {
+  background: #ffffff;
+  color: #0b4fa8;
+  transform: translateX(6px);
+  box-shadow: 0 6px 16px rgba(2,48,120,0.06);
+}
+
+/* overlay untuk mobile */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 900;
+  transition: opacity 0.2s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sidebar-overlay.show {
+  display: block;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* tombol toggle di header */
+.toggle-sidebar {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.16);
+  color: white;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 8px 10px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, transform 0.12s ease, color 0.12s ease;
+}
+
+.toggle-sidebar:hover {
+  background: rgba(255,255,255,0.92);
+  color: #0b4fa8; /* biru saat hover */
+  transform: translateY(-2px);
+}
+
+/* styling untuk nav di dalam konten utama (breadcrumb / top-links) */
+.main-content nav {
+  margin: 8px 0 16px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.main-content nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  color: #063d86;
+  background: #eaf4ff; /* light blue background */
+  border: 1px solid rgba(9,84,255,0.08);
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.16s ease, transform 0.12s ease, box-shadow 0.12s ease;
+  box-sizing: border-box;
+}
+
+.main-content nav a:hover {
+  background: #d6eaff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(2,48,120,0.06);
+}
+
+/* responsive: sembunyikan sidebar, hapus margin main */
+@media (max-width: 992px) {
+  .header-inner {
+    margin-left: 0;
+  }
+
+  /* header full width on mobile */
+  header {
+    left: 0;
+    right: 0;
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+  }
+
+  .sidebar {
+    transform: translateX(-110%);
+  }
+  .sidebar.hidden {
+    transform: translateX(-110%);
+  }
+
+  main.main-content {
+    margin-left: 0;
+    padding: calc(var(--header-height) + 8px) 12px 12px 12px;
+  }
+
+  .container {
+    margin: 16px 0;
+  }
+}
+
+/* ==== RESPONSIVE ==== */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  nav {
+    margin-top: 10px;
+  }
+}
+
+header h1 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* fokus aksesibilitas */
+nav a:focus, .sidebar a:focus, .toggle-sidebar:focus, a.button:focus, button:focus {
+  outline: 3px solid rgba(13,110,253,0.18);
+  outline-offset: 2px;
+}
+
+/* ketika sidebar benar-benar 'collapsed' (ditutup oleh user), sesuaikan header & konten */
+body.sidebar-collapsed .sidebar {
+  transform: translateX(-110%);
+  opacity: 0;
+}
+
+body.sidebar-collapsed header {
+  left: 0; /* header jadi full-width */
+}
+
+body.sidebar-collapsed .header-inner {
+  margin-left: 0;
+}
+
+/* berikan sedikit margin kiri pada main agar tidak berdempetan dengan layar */
+body.sidebar-collapsed main.main-content {
+  margin-left: var(--sidebar-gap); /* gunakan gap sebagai offset kecil */
+}
+
+/* jangan tampilkan overlay jika collapsed pada desktop */
+body.sidebar-collapsed .sidebar-overlay {
+  display: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ===== FIXED FOOTER yang mengikuti sidebar (atau pindah ke pojok kanan) ===== */
+.site-footer {
+  position: fixed;
+  bottom: 12px;
+  left: calc(var(--sidebar-width) + var(--sidebar-gap));
+  right: var(--sidebar-gap);
+  z-index: 1300;
+  pointer-events: none; /* inner element akan menerima klik, footer container tidak */
+  transition: left 0.28s ease, right 0.28s ease, width 0.28s ease;
+}
+
+/* inner footer box (actual visible badge) */
+.site-footer .footer-inner {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0px;
+  padding: 0px 12px;
+  background: rgba(255,255,255,0.96);
+  color: #063d86;
+  border-radius: 0px;
+  border: 1px solid rgba(9,84,255,0.12);
+  box-shadow: 100 0px 24px rgba(2,48,120,0.06);
+  font-weight:300;
+}
+
+/* tombol kecil untuk pindahkan ke pojok kanan */
+.footer-toggle {
+  background: transparent;
+  border: 1px solid rgba(9,84,255,0.12);
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #063d86;
+  font-weight: 700;
+}
+
+/* ketika sidebar collapsed, geser footer ke kiri kecil (mengikuti main) */
+body.sidebar-collapsed .site-footer {
+  left: var(--sidebar-gap);
+}
+
+/* jika user memilih pindah ke pojok kanan */
+.site-footer.footer-right {
+  left: auto;
+  right: 20px;
+  width: auto; /* jangan mengambil full-width */
+}
+
+/* responsive: pada layar kecil (sidebar auto hidden) tetap gunakan gap */
+@media (max-width: 992px) {
+  .site-footer {
+    left: var(--sidebar-gap);
+    right: var(--sidebar-gap);
+  }
+  .site-footer.footer-right {
+    right: 12px;
+    left: auto;
+  }
+}
+
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.footer-toggle {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.3);
+  color: inherit;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 16px;
+  transition: all 0.2s;
+}
+
+.footer-toggle:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.5);
+}
